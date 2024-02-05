@@ -49,4 +49,4 @@ print(person.is_adult)
 # Class method usage
 person2 = Person.from_birth_year("Alice", 1995)
 
-# Updated: 2024-01-31
+# Updated: 2024-02-05
