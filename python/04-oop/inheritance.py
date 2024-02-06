@@ -58,3 +58,5 @@ class Manager(Employee):
     def __init__(self, name: str, salary: float, department: str):
         super().__init__(name, salary)
         self.department = department
+
+# Updated: 2024-02-06
