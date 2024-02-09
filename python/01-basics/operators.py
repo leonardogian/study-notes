@@ -32,4 +32,4 @@ print(f"NOT: {not is_adult}")              # False
 if (n := len("hello")) > 3:
     print(f"String has {n} characters")
 
-# Updated: 2024-01-30
+# Updated: 2024-02-09
