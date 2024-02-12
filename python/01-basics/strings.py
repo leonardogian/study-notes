@@ -41,4 +41,4 @@ print("{} is {} years old".format(name, age))
 # Named placeholders
 print("{n} is {a} years old".format(n=name, a=age))
 
-# Updated: 2024-02-01
+# Updated: 2024-02-12
