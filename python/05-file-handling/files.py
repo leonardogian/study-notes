@@ -54,3 +54,5 @@ with open("data.csv", "r") as f:
     reader = csv.DictReader(f)
     for row in reader:
         print(row["name"], row["age"])
+
+# Updated: 2024-02-14
