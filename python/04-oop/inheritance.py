@@ -59,4 +59,4 @@ class Manager(Employee):
         super().__init__(name, salary)
         self.department = department
 
-# Updated: 2024-02-06
+# Updated: 2024-02-29
