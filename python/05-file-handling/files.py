@@ -55,4 +55,4 @@ with open("data.csv", "r") as f:
     for row in reader:
         print(row["name"], row["age"])
 
-# Updated: 2024-03-25
+# Updated: 2024-04-03
