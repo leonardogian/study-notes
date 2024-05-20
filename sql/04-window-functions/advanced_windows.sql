@@ -75,3 +75,5 @@ SELECT
     COUNT(*) AS events_in_session
 FROM session_ids
 GROUP BY user_id, session_id;
+
+# Updated: 2024-05-20
