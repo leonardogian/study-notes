@@ -65,3 +65,5 @@ SELECT
         ORDER BY price DESC
     ) AS most_expensive
 FROM products;
+
+# Updated: 2024-05-28
