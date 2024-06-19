@@ -46,4 +46,4 @@ SELECT
 FROM employees e
 LEFT JOIN employees m ON e.manager_id = m.id;
 
-# Updated: 2024-06-01
+# Updated: 2024-06-19
