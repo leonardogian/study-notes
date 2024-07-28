@@ -66,4 +66,4 @@ SELECT
     ) AS most_expensive
 FROM products;
 
-# Updated: 2024-06-18
+# Updated: 2024-07-27
