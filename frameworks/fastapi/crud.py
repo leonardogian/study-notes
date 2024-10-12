@@ -77,4 +77,4 @@ def delete_product(product_id: int, db: Session = Depends(get_db)):
     db.commit()
     return {"message": "Product deleted"}
 
-# Updated: 2024-10-05
+# Updated: 2024-10-12
