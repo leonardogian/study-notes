@@ -52,3 +52,5 @@ class Topic(BaseModel):
 structured_llm = llm.with_structured_output(Topic)
 result = structured_llm.invoke("Tell me about Python decorators")
 print(f"Topic: {result.name}, Level: {result.difficulty}")
+
+# Updated: 2025-01-12
