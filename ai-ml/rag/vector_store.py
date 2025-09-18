@@ -78,4 +78,4 @@ rag_with_sources = RunnableParallel(
     {"context": retriever, "question": RunnablePassthrough()}
 ).assign(answer=prompt | llm | StrOutputParser())
 
-# Updated: 2025-09-14
+# Updated: 2025-09-18
