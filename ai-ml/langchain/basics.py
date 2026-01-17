@@ -53,4 +53,4 @@ structured_llm = llm.with_structured_output(Topic)
 result = structured_llm.invoke("Tell me about Python decorators")
 print(f"Topic: {result.name}, Level: {result.difficulty}")
 
-# Updated: 2026-01-15
+# Updated: 2026-01-16
