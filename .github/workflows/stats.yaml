@@ -1,0 +1,63 @@
+name: Weekly Stats Update
+
+on:
+  schedule:
+    - cron: '0 0 * * 0'  # Every Sunday at midnight
+  workflow_dispatch:
+
+jobs:
+  update-stats:
+    name: Update Repository Statistics
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Calculate stats
+        id: stats
+        run: |
+          # Count files by type
+          PYTHON_FILES=$(find . -name "*.py" | wc -l)
+          SQL_FILES=$(find . -name "*.sql" | wc -l)
+          MD_FILES=$(find . -name "*.md" | wc -l)
+          YAML_FILES=$(find . -name "*.yaml" -o -name "*.yml" | wc -l)
+          
+          # Count lines
+          PYTHON_LINES=$(find . -name "*.py" -exec cat {} + 2>/dev/null | wc -l)
+          SQL_LINES=$(find . -name "*.sql" -exec cat {} + 2>/dev/null | wc -l)
+          
+          # Commit count
+          COMMITS=$(git rev-list --count HEAD)
+          
+          echo "python_files=$PYTHON_FILES" >> $GITHUB_OUTPUT
+          echo "sql_files=$SQL_FILES" >> $GITHUB_OUTPUT
+          echo "commits=$COMMITS" >> $GITHUB_OUTPUT
+          echo "python_lines=$PYTHON_LINES" >> $GITHUB_OUTPUT
+          echo "sql_lines=$SQL_LINES" >> $GITHUB_OUTPUT
+      
+      - name: Update README badge
+        run: |
+          echo "📊 Stats: ${{ steps.stats.outputs.commits }} commits, ${{ steps.stats.outputs.python_files }} Python files"
+
+  cleanup:
+    name: Cleanup old artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Delete old workflow runs
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          retain_days: 30
+          keep_minimum_runs: 5
